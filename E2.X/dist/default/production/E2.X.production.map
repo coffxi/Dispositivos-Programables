@@ -1,0 +1,213 @@
+MPLINK 5.09, LINKER
+Linker Map File - Created Tue May 14 17:01:45 2024
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x000384
+                   .cinit    romdata   0x000384    program   0x000002
+.config_300000_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300000    program   0x000001
+.config_300001_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300001    program   0x000001
+.config_300002_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300002    program   0x000001
+.config_300003_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300003    program   0x000001
+.config_300005_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300005    program   0x000001
+.config_300006_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300006    program   0x000001
+.config_300008_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300008    program   0x000001
+.config_300009_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x300009    program   0x000001
+.config_30000A_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x30000a    program   0x000001
+.config_30000B_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x30000b    program   0x000001
+.config_30000C_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x30000c    program   0x000001
+.config_30000D_BUILD/DEFAULT/PRODUCTION/E2.O    romdata   0x30000d    program   0x000001
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x000385      
+                            0x300000    0x300003      
+                            0x300005    0x300006      
+                            0x300008    0x30000d      
+            914 out of 33048 program addresses used, program memory utilization is 2%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                    BUCLE   0x000378    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_0   0x000010    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_1   0x000026    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_10   0x0000ec    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_11   0x000102    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_12   0x000118    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_13   0x00012e    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_14   0x000144    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_15   0x00015a    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_2   0x00003c    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_3   0x000052    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_4   0x000068    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_5   0x00007e    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_6   0x000094    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_7   0x0000aa    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_8   0x0000c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_9   0x0000d6    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                PREGUNTAS   0x000170    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_00   0x000170    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_01   0x000178    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_02   0x000180    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_03   0x000188    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_10   0x000190    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_11   0x000198    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_12   0x0001a0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_13   0x0001a8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_20   0x0001b0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_21   0x0001b8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_22   0x0001c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_23   0x0001c8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_30   0x0001d0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_31   0x0001d8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_32   0x0001e0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_33   0x0001e8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_40   0x0001f0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_41   0x0001f8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_42   0x000200    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_43   0x000208    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_50   0x000210    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_51   0x000218    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_52   0x000220    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_53   0x000228    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_60   0x000230    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_61   0x000238    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_62   0x000240    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_63   0x000248    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_70   0x000250    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_71   0x000258    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_72   0x000260    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_73   0x000268    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_80   0x000270    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_81   0x000278    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_82   0x000280    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_83   0x000288    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_90   0x000290    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_91   0x000298    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_92   0x0002a0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_93   0x0002a8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A0   0x0002b0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A1   0x0002b8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A2   0x0002c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A3   0x0002c8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B0   0x0002d0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B1   0x0002d8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B2   0x0002e0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B3   0x0002e8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C0   0x0002f0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C1   0x0002f8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C2   0x000300    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C3   0x000308    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D0   0x000310    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D1   0x000318    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D2   0x000320    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D3   0x000328    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E0   0x000330    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E1   0x000338    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E2   0x000340    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E3   0x000348    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F0   0x000350    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F1   0x000358    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F2   0x000360    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F3   0x000368    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   RET_1M   0x000374    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   RET_1S   0x000370    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                 ESTADO_0   0x000010    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_1   0x000026    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_2   0x00003c    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_3   0x000052    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_4   0x000068    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_5   0x00007e    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_6   0x000094    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_7   0x0000aa    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_8   0x0000c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                 ESTADO_9   0x0000d6    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_10   0x0000ec    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_11   0x000102    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_12   0x000118    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_13   0x00012e    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_14   0x000144    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                ESTADO_15   0x00015a    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                PREGUNTAS   0x000170    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_00   0x000170    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_01   0x000178    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_02   0x000180    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_03   0x000188    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_10   0x000190    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_11   0x000198    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_12   0x0001a0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_13   0x0001a8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_20   0x0001b0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_21   0x0001b8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_22   0x0001c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_23   0x0001c8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_30   0x0001d0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_31   0x0001d8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_32   0x0001e0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_33   0x0001e8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_40   0x0001f0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_41   0x0001f8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_42   0x000200    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_43   0x000208    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_50   0x000210    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_51   0x000218    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_52   0x000220    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_53   0x000228    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_60   0x000230    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_61   0x000238    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_62   0x000240    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_63   0x000248    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_70   0x000250    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_71   0x000258    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_72   0x000260    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_73   0x000268    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_80   0x000270    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_81   0x000278    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_82   0x000280    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_83   0x000288    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_90   0x000290    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_91   0x000298    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_92   0x0002a0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_93   0x0002a8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A0   0x0002b0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A1   0x0002b8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A2   0x0002c0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_A3   0x0002c8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B0   0x0002d0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B1   0x0002d8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B2   0x0002e0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_B3   0x0002e8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C0   0x0002f0    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C1   0x0002f8    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C2   0x000300    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_C3   0x000308    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D0   0x000310    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D1   0x000318    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D2   0x000320    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_D3   0x000328    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E0   0x000330    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E1   0x000338    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E2   0x000340    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_E3   0x000348    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F0   0x000350    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F1   0x000358    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F2   0x000360    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   PRE_F3   0x000368    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   RET_1S   0x000370    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                   RET_1M   0x000374    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+                    BUCLE   0x000378    program     static C:\Users\ximec\MPLABXProjects\E2.X\E2.asm
+
+

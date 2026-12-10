@@ -1,0 +1,1715 @@
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001  LIST P=18F4550            ; Directiva para definir el procesador
+                      00002 #include <P18F4550.INC>   ; Inclusión del archivo de definiciones específicas del procesador
+                      00001         LIST
+                      00002 
+                      00003 ;==========================================================================
+                      00004 ; Build date : Jan 06 2020
+                      00005 ;  MPASM PIC18F4550 processor include
+                      00006 ; 
+                      00007 ;  (c) Copyright 1999-2020 Microchip Technology, All rights reserved
+                      00008 ;==========================================================================
+                      00009 
+                      01765         LIST
+                      00003 
+                      00004     ; Configuración del microcontrolador
+                      00005     CONFIG PLLDIV=1        ; Divisor del PLL (No se aplica)
+                      00006     CONFIG CPUDIV=OSC1_PLL2; Divisor de la velocidad del CPU
+                      00007     CONFIG USBDIV=2        ; Divisor del USB (No se aplica)
+                      00008     CONFIG FOSC=INTOSCIO_EC; Configuración del oscilador interno y del pin RA6 para USB
+                      00009     CONFIG FCMEN=OFF       ; Monitoreo del reloj deshabilitado
+                      00010     CONFIG IESO=OFF        ; Arranque de oscilador de baja potencia deshabilitado
+                      00011     CONFIG PWRT=ON         ; Temporizador de encendido habilitado
+                      00012     CONFIG BOR=OFF         ; Restablecimiento por bajo voltaje deshabilitado
+                      00013     CONFIG BORV=3          ; Nivel de restablecimiento por bajo voltaje
+                      00014     CONFIG VREGEN=ON       ; Regulador de voltaje del USB habilitado
+                      00015     CONFIG WDT=OFF         ; Perro guardián deshabilitado
+                      00016     CONFIG WDTPS=32768     ; Temporizador del perro guardián
+                      00017     CONFIG CCP2MX=ON       ; Multiplexación del CCP2
+                      00018     CONFIG PBADEN=OFF      ; Puertos B como entradas digitales
+                      00019     CONFIG LPT1OSC=OFF     ; Timer1 en modo de baja potencia
+                      00020     CONFIG MCLRE=ON        ; Restablecimiento maestro habilitado
+                      00021     CONFIG STVREN=ON       ; Restablecimiento en desbordamiento del stack habilitado
+                      00022     CONFIG LVP=OFF         ; Programación en bajo voltaje deshabilitada
+                      00023     CONFIG ICPRT=OFF       ; Puerto ICSP deshabilitado
+                      00024     CONFIG XINST=OFF       ; Juego de instrucciones extendidas deshabilitado
+                      00025     CONFIG CP0=OFF         ; Bloque de código 0 no protegido
+                      00026     CONFIG CP1=OFF         ; Bloque de código 1 no protegido
+                      00027     CONFIG CP2=OFF         ; Bloque de código 2 no protegido
+                      00028     CONFIG CP3=OFF         ; Bloque de código 3 no protegido
+                      00029     CONFIG CPB=ON          ; Sector de arranque protegido
+                      00030     CONFIG CPD=OFF         ; EEPROM no protegida
+                      00031     CONFIG WRT0=OFF        ; Bloque de código 0 no protegido contra escritura
+                      00032     CONFIG WRT1=OFF        ; Bloque de código 1 no protegido contra escritura
+                      00033     CONFIG WRT2=OFF        ; Bloque de código 2 no protegido contra escritura
+                      00034     CONFIG WRT3=OFF        ; Bloque de código 3 no protegido contra escritura
+                      00035     CONFIG WRTC=OFF        ; Configuración de registro no protegida
+                      00036     CONFIG WRTB=ON         ; Bloque de arranque no protegido
+                      00037     CONFIG WRTD=OFF        ; EEPROM de datos no protegida
+                      00038     CONFIG EBTR0=OFF       ; Tabla de lectura 0 no protegida
+                      00039     CONFIG EBTR1=OFF       ; Tabla de lectura 1 no protegida
+                      00040     CONFIG EBTR2=OFF       ; Tabla de lectura 2 no protegida
+                      00041     CONFIG EBTR3=OFF       ; Tabla de lectura 3 no protegida
+                      00042     CONFIG EBTRB=OFF       ; Tabla de arranque no protegida
+                      00043 
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00044         CBLOCK 0x0    ; Reserva de espacio para variables
+                      00045         ENDC
+  0000000C            00046 CONS EQU 0x0C
+  0000000D            00047 CONS_1 EQU 0x0D
+  0000000F            00048 CON EQU 0x0F
+                      00049         org 0         ; Inicio del programa en la dirección 0 de la memoria
+                      00050 
+                      00051 
+                      00052     
+                      00053     ;-------------------------------------------------------------
+                      00054     ; CONFIGURACION DE PUERTOS
+                      00055 
+000000 0E03           00056         MOVLW 0X03    ; Configura el puerto A como entradas
+000002 6E92           00057         MOVWF TRISA
+000004 6A93           00058         clrf TRISB    ; Configura el puerto B como salidas
+                      00059         
+                      00060 
+                      00061     ;-------------------------------------------------------------
+                      00062     ; Deshabilitación de módulos periféricos
+                      00063 
+000006 6AC2           00064         clrf ADCON0    ; Desactiva el módulo ADC
+000008 0E0F           00065         movlw 0x0F
+00000A 6EC1           00066         movwf ADCON1    ; Todas las entradas digitales
+00000C 0E07           00067         movlw 0x07
+00000E 6EB4           00068         movwf CMCON    ; Desactiva el módulo comparador
+                      00069             
+                      00070             
+                      00071     ;-------------------------------------------------------------
+                      00072     ; CUERPO DE PROGRAMA
+000010 0E3F           00073 ESTADO_0    MOVLW 0x3F 
+000012 6E81           00074             MOVWF PORTB
+000014 EC?? F???      00075             CALL RET_1S 
+000018 EC?? F???      00076             CALL PREGUNTAS
+00001C 16F9           00077             ANDWF PCL,F
+00001E D???           00078             BRA ESTADO_15
+000020 D???           00079             BRA ESTADO_15
+000022 D???           00080             BRA ESTADO_4
+000024 D???           00081             BRA ESTADO_15
+                      00082 ;-------------------------------------------------------------
+000026 0E06           00083 ESTADO_1    MOVLW 0x06
+000028 6E81           00084             MOVWF PORTB
+00002A EC?? F???      00085             CALL RET_1S
+00002E EC?? F???      00086             CALL PREGUNTAS
+000032 16F9           00087             ANDWF PCL,F
+000034 D???           00088             BRA ESTADO_0
+000036 D???           00089             BRA ESTADO_0
+000038 D???           00090             BRA ESTADO_4
+00003A D???           00091             BRA ESTADO_0
+                      00092 
+00003C 0E5B           00093 ESTADO_2    MOVLW 0x5B
+00003E 6E81           00094             MOVWF PORTB
+000040 EC?? F???      00095             CALL RET_1S
+000044 EC?? F???      00096             CALL PREGUNTAS
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000048 16F9           00097             ANDWF PCL,F
+00004A D???           00098             BRA ESTADO_0
+00004C D???           00099             BRA ESTADO_1
+00004E D???           00100             BRA ESTADO_4
+000050 D???           00101             BRA ESTADO_0 
+                      00102 ;-------------------------------------------------------------  
+000052 0E4F           00103 ESTADO_3    MOVLW 0x4F 
+000054 6E81           00104             MOVWF PORTB
+000056 EC?? F???      00105             CALL RET_1S
+00005A EC?? F???      00106             CALL PREGUNTAS
+00005E 16F9           00107             ANDWF PCL,F
+000060 D???           00108             BRA ESTADO_0
+000062 D???           00109             BRA ESTADO_2
+000064 D???           00110             BRA ESTADO_4
+000066 D???           00111             BRA ESTADO_0 
+                      00112 ;-------------------------------------------------------------
+000068 0E66           00113 ESTADO_4    MOVLW 0x66
+00006A 6E81           00114             MOVWF PORTB
+00006C EC?? F???      00115             CALL RET_1S
+000070 EC?? F???      00116             CALL PREGUNTAS
+000074 16F9           00117             ANDWF PCL,F
+000076 D???           00118             BRA ESTADO_3
+000078 D???           00119             BRA ESTADO_3
+00007A D???           00120             BRA ESTADO_8
+00007C D???           00121             BRA ESTADO_0 
+                      00122 ;-------------------------------------------------------------      
+00007E 0E6D           00123 ESTADO_5    MOVLW 0x6D
+000080 6E81           00124             MOVWF PORTB
+000082 EC?? F???      00125             CALL RET_1S
+000086 EC?? F???      00126             CALL PREGUNTAS
+00008A 16F9           00127             ANDWF PCL,F
+00008C D???           00128             BRA ESTADO_3
+00008E D???           00129             BRA ESTADO_4
+000090 D???           00130             BRA ESTADO_8
+000092 D???           00131             BRA ESTADO_0 
+                      00132 ;-------------------------------------------------------------
+000094 0E7D           00133 ESTADO_6    MOVLW 0x7D
+000096 6E81           00134             MOVWF PORTB
+000098 EC?? F???      00135             CALL RET_1S
+00009C EC?? F???      00136             CALL PREGUNTAS
+0000A0 16F9           00137             ANDWF PCL,F
+0000A2 D???           00138             BRA ESTADO_3
+0000A4 D???           00139             BRA ESTADO_5
+0000A6 D???           00140             BRA ESTADO_8
+0000A8 D???           00141             BRA ESTADO_5
+                      00142 ;-------------------------------------------------------------
+0000AA 0E07           00143 ESTADO_7    MOVLW 0x07
+0000AC 6E81           00144             MOVWF PORTB
+0000AE EC?? F???      00145             CALL RET_1S
+0000B2 EC?? F???      00146             CALL PREGUNTAS
+0000B6 16F9           00147             ANDWF PCL,F
+0000B8 D???           00148             BRA ESTADO_6
+0000BA D???           00149             BRA ESTADO_6
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0000BC D???           00150             BRA ESTADO_8
+0000BE D???           00151             BRA ESTADO_5
+                      00152 ;-------------------------------------------------------------
+0000C0 0E7F           00153 ESTADO_8    MOVLW 0x7F
+0000C2 6E81           00154             MOVWF PORTB
+0000C4 EC?? F???      00155             CALL RET_1S
+0000C8 EC?? F???      00156             CALL PREGUNTAS
+0000CC 16F9           00157             ANDWF PCL,F
+0000CE D???           00158             BRA ESTADO_6
+0000D0 D???           00159             BRA ESTADO_7
+0000D2 D???           00160             BRA ESTADO_10
+0000D4 D???           00161             BRA ESTADO_8
+                      00162 ;-------------------------------------------------------------      
+0000D6 0E6F           00163 ESTADO_9    MOVLW 0x6F
+0000D8 6E81           00164             MOVWF PORTB
+0000DA EC?? F???      00165             CALL RET_1S
+0000DE EC?? F???      00166             CALL PREGUNTAS
+0000E2 16F9           00167             ANDWF PCL,F
+0000E4 D???           00168             BRA ESTADO_6
+0000E6 D???           00169             BRA ESTADO_8
+0000E8 D???           00170             BRA ESTADO_12
+0000EA D???           00171             BRA ESTADO_5
+                      00172 ;-------------------------------------------------------------      
+0000EC 0E77           00173 ESTADO_10   MOVLW 0x77
+0000EE 6E81           00174             MOVWF PORTB
+0000F0 EC?? F???      00175             CALL RET_1S
+0000F4 EC?? F???      00176             CALL PREGUNTAS
+0000F8 16F9           00177             ANDWF PCL,F
+0000FA D???           00178             BRA ESTADO_9
+0000FC D???           00179             BRA ESTADO_9
+0000FE D???           00180             BRA ESTADO_12
+000100 D???           00181             BRA ESTADO_5
+                      00182 ;-------------------------------------------------------------   
+000102 0E7C           00183 ESTADO_11   MOVLW 0x7C
+000104 6E81           00184             MOVWF PORTB
+000106 EC?? F???      00185             CALL RET_1S
+00010A EC?? F???      00186             CALL PREGUNTAS
+00010E 16F9           00187             ANDWF PCL,F
+000110 D???           00188             BRA ESTADO_9
+000112 D???           00189             BRA ESTADO_10
+000114 D???           00190             BRA ESTADO_12
+000116 D???           00191             BRA ESTADO_10
+                      00192 ;-------------------------------------------------------------      
+000118 0E39           00193 ESTADO_12   MOVLW 0x39
+00011A 6E81           00194             MOVWF PORTB
+00011C EC?? F???      00195             CALL RET_1S
+000120 EC?? F???      00196             CALL PREGUNTAS
+000124 16F9           00197             ANDWF PCL,F
+000126 D???           00198             BRA ESTADO_9
+000128 D???           00199             BRA ESTADO_11
+00012A D???           00200             BRA ESTADO_0
+00012C D???           00201             BRA ESTADO_10
+                      00202 ;-------------------------------------------------------------      
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00012E 0E5E           00203 ESTADO_13   MOVLW 0x5E
+000130 6E81           00204             MOVWF PORTB
+000132 EC?? F???      00205             CALL RET_1S
+000136 EC?? F???      00206             CALL PREGUNTAS
+00013A 16F9           00207             ANDWF PCL,F
+00013C D???           00208             BRA ESTADO_12
+00013E D???           00209             BRA ESTADO_12
+000140 D???           00210             BRA ESTADO_0
+000142 D???           00211             BRA ESTADO_10
+                      00212 ;-------------------------------------------------------------
+000144 0E79           00213 ESTADO_14   MOVLW 0x79
+000146 6E81           00214             MOVWF PORTB
+000148 EC?? F???      00215             CALL RET_1S
+00014C EC?? F???      00216             CALL PREGUNTAS
+000150 16F9           00217             ANDWF PCL,F
+000152 D???           00218             BRA ESTADO_12
+000154 D???           00219             BRA ESTADO_13
+000156 D???           00220             BRA ESTADO_0
+000158 D???           00221             BRA ESTADO_10
+                      00222 ;-------------------------------------------------------------      
+00015A 0E71           00223 ESTADO_15   MOVLW 0x71
+00015C 6E81           00224             MOVWF PORTB
+00015E EC?? F???      00225             CALL RET_1S
+000162 EC?? F???      00226             CALL PREGUNTAS
+000166 16F9           00227             ANDWF PCL,F
+000168 D???           00228             BRA ESTADO_12
+00016A D???           00229             BRA ESTADO_14
+00016C D???           00230             BRA ESTADO_0
+00016E D???           00231             BRA ESTADO_10
+                      00232 ;-------------------------------------------------------------      
+                      00233 ;PREGUNTAS DEL ESTADO CERO 
+000170                00234 PREGUNTAS
+000170 0E00           00235 PRE_00      MOVLW 0X00
+000172 6280           00236             CPFSEQ PORTA
+000174 D???           00237             BRA PRE_01
+000176 0C00           00238             RETLW 0X00      
+                      00239              
+000178 0E01           00240 PRE_01      MOVLW 0X01
+00017A 6280           00241             CPFSEQ PORTA
+00017C D???           00242             BRA PRE_02
+00017E 0C02           00243             RETLW 0X02  
+                      00244              
+000180 0E02           00245 PRE_02      MOVLW 0X02
+000182 6280           00246             CPFSEQ PORTA
+000184 D???           00247             BRA PRE_03
+000186 0C03           00248             RETLW 0X03  
+                      00249              
+000188 0E03           00250 PRE_03      MOVLW 0X03
+00018A 6280           00251             CPFSEQ PORTA
+00018C D???           00252             BRA PRE_00
+00018E 0C00           00253             RETLW 0X00
+                      00254 ;-------------------------------------------------------------  
+                      00255 ;PREGUNTAS DEL ESTADO UNO     
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000190 0E00           00256 PRE_10      MOVLW 0X00
+000192 6280           00257             CPFSEQ PORTA
+000194 D???           00258             BRA PRE_11
+000196 0C00           00259             RETLW 0X00      
+                      00260              
+000198 0E01           00261 PRE_11      MOVLW 0X01
+00019A 6280           00262             CPFSEQ PORTA
+00019C D???           00263             BRA PRE_12
+00019E 0C02           00264             RETLW 0X02  
+                      00265              
+0001A0 0E02           00266 PRE_12      MOVLW 0X02
+0001A2 6280           00267             CPFSEQ PORTA
+0001A4 D???           00268             BRA PRE_13
+0001A6 0C03           00269             RETLW 0X03  
+                      00270              
+0001A8 0E03           00271 PRE_13      MOVLW 0X03
+0001AA 6280           00272             CPFSEQ PORTA
+0001AC D???           00273             BRA PRE_10
+0001AE 0C00           00274             RETLW 0X00
+                      00275 ;-------------------------------------------------------------
+                      00276 ;PREGUNTAS DEL ESTADO DOS
+0001B0 0E00           00277 PRE_20      MOVLW 0X00
+0001B2 6280           00278             CPFSEQ PORTA
+0001B4 D???           00279             BRA PRE_21
+0001B6 0C00           00280             RETLW 0X00      
+                      00281              
+0001B8 0E01           00282 PRE_21      MOVLW 0X01
+0001BA 6280           00283             CPFSEQ PORTA
+0001BC D???           00284             BRA PRE_22
+0001BE 0C02           00285             RETLW 0X02  
+                      00286              
+0001C0 0E02           00287 PRE_22      MOVLW 0X02
+0001C2 6280           00288             CPFSEQ PORTA
+0001C4 D???           00289             BRA PRE_23
+0001C6 0C03           00290             RETLW 0X03  
+                      00291              
+0001C8 0E03           00292 PRE_23      MOVLW 0X03
+0001CA 6280           00293             CPFSEQ PORTA
+0001CC D???           00294             BRA PRE_20
+0001CE 0C00           00295             RETLW 0X00
+                      00296 ;-------------------------------------------------------------
+                      00297 ;PREGUNTAS DEL ESTADO TRES
+0001D0 0E00           00298 PRE_30      MOVLW 0X00
+0001D2 6280           00299             CPFSEQ PORTA
+0001D4 D???           00300             BRA PRE_31
+0001D6 0C00           00301             RETLW 0X00      
+                      00302              
+0001D8 0E01           00303 PRE_31      MOVLW 0X01
+0001DA 6280           00304             CPFSEQ PORTA
+0001DC D???           00305             BRA PRE_32
+0001DE 0C02           00306             RETLW 0X02  
+                      00307              
+0001E0 0E02           00308 PRE_32      MOVLW 0X02
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0001E2 6280           00309             CPFSEQ PORTA
+0001E4 D???           00310             BRA PRE_33
+0001E6 0C03           00311             RETLW 0X03  
+                      00312              
+0001E8 0E03           00313 PRE_33      MOVLW 0X03
+0001EA 6280           00314             CPFSEQ PORTA
+0001EC D???           00315             BRA PRE_30
+0001EE 0C00           00316             RETLW 0X00
+                      00317 ;---------------------------------------
+                      00318 ;PREGUNTAS DEL ESTADO CUATRO    
+0001F0 0E00           00319 PRE_40      MOVLW 0X00
+0001F2 6280           00320             CPFSEQ PORTA
+0001F4 D???           00321             BRA PRE_41
+0001F6 0C00           00322             RETLW 0X00      
+                      00323              
+0001F8 0E01           00324 PRE_41      MOVLW 0X01
+0001FA 6280           00325             CPFSEQ PORTA
+0001FC D???           00326             BRA PRE_42
+0001FE 0C02           00327             RETLW 0X02  
+                      00328              
+000200 0E02           00329 PRE_42      MOVLW 0X02
+000202 6280           00330             CPFSEQ PORTA
+000204 D???           00331             BRA PRE_43
+000206 0C03           00332             RETLW 0X03  
+                      00333              
+000208 0E03           00334 PRE_43      MOVLW 0X03
+00020A 6280           00335             CPFSEQ PORTA
+00020C D???           00336             BRA PRE_40
+00020E 0C00           00337             RETLW 0X00   
+                      00338 ;-------------------------------------------------------------   
+                      00339 ;PREGUNTAS DEL ESTADO CINCO   
+000210 0E00           00340 PRE_50      MOVLW 0X00
+000212 6280           00341             CPFSEQ PORTA
+000214 D???           00342             BRA PRE_51
+000216 0C00           00343             RETLW 0X00      
+                      00344              
+000218 0E01           00345 PRE_51      MOVLW 0X01
+00021A 6280           00346             CPFSEQ PORTA
+00021C D???           00347             BRA PRE_52
+00021E 0C02           00348             RETLW 0X02  
+                      00349              
+000220 0E02           00350 PRE_52      MOVLW 0X02
+000222 6280           00351             CPFSEQ PORTA
+000224 D???           00352             BRA PRE_53
+000226 0C03           00353             RETLW 0X03  
+                      00354              
+000228 0E03           00355 PRE_53      MOVLW 0X03
+00022A 6280           00356             CPFSEQ PORTA
+00022C D???           00357             BRA PRE_50
+00022E 0C00           00358             RETLW 0X00   
+                      00359 ;-------------------------------------------------------------
+                      00360 ;PREGUNTAS DEL ESTADO SEIS    
+000230 0E00           00361 PRE_60      MOVLW 0X00
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000232 6280           00362             CPFSEQ PORTA
+000234 D???           00363             BRA PRE_61
+000236 0C00           00364             RETLW 0X00      
+                      00365              
+000238 0E01           00366 PRE_61      MOVLW 0X01
+00023A 6280           00367             CPFSEQ PORTA
+00023C D???           00368             BRA PRE_62
+00023E 0C02           00369             RETLW 0X02  
+                      00370              
+000240 0E02           00371 PRE_62      MOVLW 0X02
+000242 6280           00372             CPFSEQ PORTA
+000244 D???           00373             BRA PRE_63
+000246 0C03           00374             RETLW 0X03  
+                      00375              
+000248 0E03           00376 PRE_63      MOVLW 0X03
+00024A 6280           00377             CPFSEQ PORTA
+00024C D???           00378             BRA PRE_60
+00024E 0C00           00379             RETLW 0X00
+                      00380 ;-------------------------------------------------------------
+                      00381 ;PREGUNTAS DEL ESTADO SIETE    
+000250 0E00           00382 PRE_70      MOVLW 0X00
+000252 6280           00383             CPFSEQ PORTA
+000254 D???           00384             BRA PRE_71
+000256 0C00           00385             RETLW 0X00      
+                      00386              
+000258 0E01           00387 PRE_71      MOVLW 0X01
+00025A 6280           00388             CPFSEQ PORTA
+00025C D???           00389             BRA PRE_72
+00025E 0C02           00390             RETLW 0X02  
+                      00391              
+000260 0E02           00392 PRE_72      MOVLW 0X02
+000262 6280           00393             CPFSEQ PORTA
+000264 D???           00394             BRA PRE_73
+000266 0C03           00395             RETLW 0X03  
+                      00396              
+000268 0E03           00397 PRE_73      MOVLW 0X03
+00026A 6280           00398             CPFSEQ PORTA
+00026C D???           00399             BRA PRE_70
+00026E 0C00           00400             RETLW 0X00
+                      00401 ;-------------------------------------------------------------       
+                      00402 ;PREGUNTAS DEL ESTADO OCHO   
+000270 0E00           00403 PRE_80      MOVLW 0X00
+000272 6280           00404             CPFSEQ PORTA
+000274 D???           00405             BRA PRE_81
+000276 0C00           00406             RETLW 0X00      
+                      00407              
+000278 0E01           00408 PRE_81      MOVLW 0X01
+00027A 6280           00409             CPFSEQ PORTA
+00027C D???           00410             BRA PRE_82
+00027E 0C02           00411             RETLW 0X02  
+                      00412              
+000280 0E02           00413 PRE_82      MOVLW 0X02
+000282 6280           00414             CPFSEQ PORTA
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000284 D???           00415             BRA PRE_83
+000286 0C03           00416             RETLW 0X03  
+                      00417              
+000288 0E03           00418 PRE_83      MOVLW 0X03
+00028A 6280           00419             CPFSEQ PORTA
+00028C D???           00420             BRA PRE_80
+00028E 0C00           00421             RETLW 0X00
+                      00422 ;-------------------------------------------------------------               
+                      00423 ;PREGUNTAS DEL ESTADO NUEVE  
+000290 0E00           00424 PRE_90      MOVLW 0X00
+000292 6280           00425             CPFSEQ PORTA
+000294 D???           00426             BRA PRE_91
+000296 0C00           00427             RETLW 0X00      
+                      00428              
+000298 0E01           00429 PRE_91      MOVLW 0X01
+00029A 6280           00430             CPFSEQ PORTA
+00029C D???           00431             BRA PRE_92
+00029E 0C02           00432             RETLW 0X02  
+                      00433              
+0002A0 0E02           00434 PRE_92      MOVLW 0X02
+0002A2 6280           00435             CPFSEQ PORTA
+0002A4 D???           00436             BRA PRE_93
+0002A6 0C03           00437             RETLW 0X03  
+                      00438              
+0002A8 0E03           00439 PRE_93      MOVLW 0X03
+0002AA 6280           00440             CPFSEQ PORTA
+0002AC D???           00441             BRA PRE_90
+0002AE 0C00           00442             RETLW 0X00
+                      00443 ;-------------------------------------------------------------       
+                      00444 ;PREGUNTAS DEL ESTADO DIEZ    
+0002B0 0E00           00445 PRE_A0      MOVLW 0X00
+0002B2 6280           00446             CPFSEQ PORTA
+0002B4 D???           00447             BRA PRE_A1
+0002B6 0C00           00448             RETLW 0X00      
+                      00449              
+0002B8 0E01           00450 PRE_A1      MOVLW 0X01
+0002BA 6280           00451             CPFSEQ PORTA
+0002BC D???           00452             BRA PRE_A2
+0002BE 0C02           00453             RETLW 0X02  
+                      00454              
+0002C0 0E02           00455 PRE_A2      MOVLW 0X02
+0002C2 6280           00456             CPFSEQ PORTA
+0002C4 D???           00457             BRA PRE_A3
+0002C6 0C03           00458             RETLW 0X03  
+                      00459              
+0002C8 0E03           00460 PRE_A3      MOVLW 0X03
+0002CA 6280           00461             CPFSEQ PORTA
+0002CC D???           00462             BRA PRE_A0
+0002CE 0C00           00463             RETLW 0X00
+                      00464 ;-------------------------------------------------------------       
+                      00465 ;PREGUNTAS DEL ESTADO ONCE    
+0002D0 0E00           00466 PRE_B0      MOVLW 0X00
+0002D2 6280           00467             CPFSEQ PORTA
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0002D4 D???           00468             BRA PRE_B1
+0002D6 0C00           00469             RETLW 0X00      
+                      00470              
+0002D8 0E01           00471 PRE_B1      MOVLW 0X01
+0002DA 6280           00472             CPFSEQ PORTA
+0002DC D???           00473             BRA PRE_B2
+0002DE 0C02           00474             RETLW 0X02  
+                      00475              
+0002E0 0E02           00476 PRE_B2      MOVLW 0X02
+0002E2 6280           00477             CPFSEQ PORTA
+0002E4 D???           00478             BRA PRE_B3
+0002E6 0C03           00479             RETLW 0X03  
+                      00480              
+0002E8 0E03           00481 PRE_B3      MOVLW 0X03
+0002EA 6280           00482             CPFSEQ PORTA
+0002EC D???           00483             BRA PRE_B0
+0002EE 0C00           00484             RETLW 0X00
+                      00485 ;-------------------------------------------------------------
+                      00486 ;PREGUNTAS DEL ESTADO DOCE   
+0002F0 0E00           00487 PRE_C0      MOVLW 0X00
+0002F2 6280           00488             CPFSEQ PORTA
+0002F4 D???           00489             BRA PRE_C1
+0002F6 0C00           00490             RETLW 0X00      
+                      00491              
+0002F8 0E01           00492 PRE_C1      MOVLW 0X01
+0002FA 6280           00493             CPFSEQ PORTA
+0002FC D???           00494             BRA PRE_C2
+0002FE 0C02           00495             RETLW 0X02  
+                      00496              
+000300 0E02           00497 PRE_C2      MOVLW 0X02
+000302 6280           00498             CPFSEQ PORTA
+000304 D???           00499             BRA PRE_C3
+000306 0C03           00500             RETLW 0X03  
+                      00501              
+000308 0E03           00502 PRE_C3      MOVLW 0X03
+00030A 6280           00503             CPFSEQ PORTA
+00030C D???           00504             BRA PRE_C0
+00030E 0C00           00505             RETLW 0X00
+                      00506 ;-------------------------------------------------------------       
+                      00507 ;PREGUNTAS DEL ESTADO TRECE   
+000310 0E00           00508 PRE_D0      MOVLW 0X00
+000312 6280           00509             CPFSEQ PORTA
+000314 D???           00510             BRA PRE_D1
+000316 0C00           00511             RETLW 0X00      
+                      00512              
+000318 0E01           00513 PRE_D1      MOVLW 0X01
+00031A 6280           00514             CPFSEQ PORTA
+00031C D???           00515             BRA PRE_D2
+00031E 0C02           00516             RETLW 0X02  
+                      00517              
+000320 0E02           00518 PRE_D2      MOVLW 0X02
+000322 6280           00519             CPFSEQ PORTA
+000324 D???           00520             BRA PRE_D3
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000326 0C03           00521             RETLW 0X03  
+                      00522              
+000328 0E03           00523 PRE_D3      MOVLW 0X03
+00032A 6280           00524             CPFSEQ PORTA
+00032C D???           00525             BRA PRE_D0
+00032E 0C00           00526             RETLW 0X00
+                      00527 ;-------------------------------------------------------------
+                      00528 ;PREGUNTAS DEL ESTADO CATORCE    
+000330 0E00           00529 PRE_E0      MOVLW 0X00
+000332 6280           00530             CPFSEQ PORTA
+000334 D???           00531             BRA PRE_E1
+000336 0C00           00532             RETLW 0X00      
+                      00533              
+000338 0E01           00534 PRE_E1      MOVLW 0X01
+00033A 6280           00535             CPFSEQ PORTA
+00033C D???           00536             BRA PRE_E2
+00033E 0C02           00537             RETLW 0X02  
+                      00538              
+000340 0E02           00539 PRE_E2      MOVLW 0X02
+000342 6280           00540             CPFSEQ PORTA
+000344 D???           00541             BRA PRE_E3
+000346 0C03           00542             RETLW 0X03  
+                      00543              
+000348 0E03           00544 PRE_E3      MOVLW 0X03
+00034A 6280           00545             CPFSEQ PORTA
+00034C D???           00546             BRA PRE_E0
+00034E 0C00           00547             RETLW 0X00
+                      00548 ;-------------------------------------------------------------       
+                      00549 ;PREGUNTAS DEL ESTADO QUINCE  
+000350 0E00           00550 PRE_F0     MOVLW 0X00
+000352 6280           00551             CPFSEQ PORTA
+000354 D???           00552             BRA PRE_F1
+000356 0C00           00553             RETLW 0X00      
+                      00554              
+000358 0E01           00555 PRE_F1      MOVLW 0X01
+00035A 6280           00556             CPFSEQ PORTA
+00035C D???           00557             BRA PRE_F2
+00035E 0C02           00558             RETLW 0X02  
+                      00559              
+000360 0E02           00560 PRE_F2      MOVLW 0X02
+000362 6280           00561             CPFSEQ PORTA
+000364 D???           00562             BRA PRE_F3
+000366 0C03           00563             RETLW 0X03  
+                      00564              
+000368 0E03           00565 PRE_F3      MOVLW 0X03
+00036A 6280           00566             CPFSEQ PORTA
+00036C D???           00567             BRA PRE_F0
+00036E 0C00           00568             RETLW 0X00
+                      00569 
+                      00570 ;------------------------------------------------------------
+                      00571 ;RETARDO             
+Warning[202]: Argument out of range.  Least significant bits used.
+000370 0EF4           00572 RET_1S      MOVLW d'500' ;500
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000372 6E0D           00573             MOVWF CONS_1
+                      00574 
+Warning[202]: Argument out of range.  Least significant bits used.
+000374 0EF2           00575 RET_1M      MOVLW d'498' ;498
+000376 6E0C           00576             MOVWF CONS
+                      00577 
+000378 0000           00578 BUCLE       NOP
+00037A 2E0C           00579             DECFSZ CONS
+00037C D???           00580             BRA BUCLE
+00037E 2E0D           00581             DECFSZ CONS_1
+000380 D???           00582             BRA RET_1M
+                      00583 
+000382 0012           00584             RETURN
+                      00585             END
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 13
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+A                                 00000000
+ABDEN                             00000000
+ABDOVF                            00000007
+ACCESS                            00000000
+ACKDT                             00000005
+ACKEN                             00000004
+ACKSTAT                           00000006
+ACQT0                             00000003
+ACQT1                             00000004
+ACQT2                             00000005
+ACTVIE                            00000002
+ACTVIF                            00000002
+ADCON0                            00000FC2
+ADCON1                            00000FC1
+ADCON2                            00000FC0
+ADCS0                             00000000
+ADCS1                             00000001
+ADCS2                             00000002
+ADDEN                             00000003
+ADDR0                             00000000
+ADDR1                             00000001
+ADDR2                             00000002
+ADDR3                             00000003
+ADDR4                             00000004
+ADDR5                             00000005
+ADDR6                             00000006
+ADEN                              00000003
+ADFM                              00000007
+ADIE                              00000006
+ADIF                              00000006
+ADIP                              00000006
+ADON                              00000000
+ADRES                             00000FC3
+ADRESH                            00000FC4
+ADRESL                            00000FC3
+AN0                               00000000
+AN1                               00000001
+AN2                               00000002
+AN3                               00000003
+AN4                               00000005
+BANKED                            00000001
+BAUDCON                           00000FB8
+BAUDCTL                           00000FB8
+BCLIE                             00000003
+BCLIF                             00000003
+BCLIP                             00000003
+BF                                00000000
+BGST                              00000005
+BOR                               00000000
+BRG16                             00000003
+BRGH                              00000002
+BSR                               00000FE0
+BTOEE                             00000004
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 14
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+BTOEF                             00000004
+BTSEE                             00000007
+BTSEF                             00000007
+BUCLE                             00000378
+C                                 00000000
+C1INV                             00000004
+C1OUT                             00000006
+C2INV                             00000005
+C2OUT                             00000007
+CCP1                              00000002
+CCP1AS                            00000FB6
+CCP1CON                           00000FBD
+CCP1DEL                           00000FB7
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1IP                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP2CON                           00000FBA
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2IP                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCPR1                             00000FBE
+CCPR1H                            00000FBF
+CCPR1L                            00000FBE
+CCPR2                             00000FBB
+CCPR2H                            00000FBC
+CCPR2L                            00000FBB
+CFGS                              00000006
+CHS0                              00000002
+CHS1                              00000003
+CHS2                              00000004
+CHS3                              00000005
+CIS                               00000003
+CK                                00000006
+CK1SPP                            00000000
+CK2SPP                            00000001
+CKE                               00000006
+CKP                               00000004
+CLK1EN                            00000004
+CLKCFG0                           00000006
+CLKCFG1                           00000007
+CM0                               00000000
+CM1                               00000001
+CM2                               00000002
+CMCON                             00000FB4
+CMIE                              00000006
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 15
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CMIF                              00000006
+CMIP                              00000006
+CON                               0000000F
+CONS                              0000000C
+CONS_1                            0000000D
+CRC16EE                           00000002
+CRC16EF                           00000002
+CRC5EE                            00000001
+CRC5EF                            00000001
+CREN                              00000004
+CSEN                              00000005
+CSRC                              00000007
+CVR0                              00000000
+CVR1                              00000001
+CVR2                              00000002
+CVR3                              00000003
+CVRCON                            00000FB5
+CVREF                             00000004
+CVREN                             00000007
+CVROE                             00000006
+CVRR                              00000005
+CVRSS                             00000004
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+DC1B0                             00000004
+DC1B1                             00000005
+DC2B0                             00000004
+DC2B1                             00000005
+DDRA                              TRISA
+DDRB                              TRISB
+DDRC                              TRISC
+DDRD                              TRISD
+DDRE                              TRISE
+DFN8EE                            00000003
+DFN8EF                            00000003
+DIR                               00000002
+DONE                              00000001
+D_A                               00000005
+D_NOT_A                           00000005
+ECCP1AS                           00000FB6
+ECCP1CON                          00000FBD
+ECCP1DEL                          00000FB7
+ECCPAS0                           00000004
+ECCPAS1                           00000005
+ECCPAS2                           00000006
+ECCPASE                           00000007
+EEADR                             00000FA9
+EECON1                            00000FA6
+EECON2                            00000FA7
+EEDATA                            00000FA8
+EEIE                              00000004
+EEIF                              00000004
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 16
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+EEIP                              00000004
+EEPGD                             00000007
+ENDP0                             00000003
+ENDP1                             00000004
+ENDP2                             00000005
+ENDP3                             00000006
+EPCONDIS                          00000003
+EPHSHK                            00000004
+EPINEN                            00000001
+EPOUTEN                           00000002
+EPSTALL                           00000000
+ESTADO_0                          00000010
+ESTADO_1                          00000026
+ESTADO_10                         000000EC
+ESTADO_11                         00000102
+ESTADO_12                         00000118
+ESTADO_13                         0000012E
+ESTADO_14                         00000144
+ESTADO_15                         0000015A
+ESTADO_2                          0000003C
+ESTADO_3                          00000052
+ESTADO_4                          00000068
+ESTADO_5                          0000007E
+ESTADO_6                          00000094
+ESTADO_7                          000000AA
+ESTADO_8                          000000C0
+ESTADO_9                          000000D6
+FAST                              00000001
+FERR                              00000002
+FLTS                              00000002
+FREE                              00000004
+FRM0                              00000000
+FRM1                              00000001
+FRM10                             00000002
+FRM2                              00000002
+FRM3                              00000003
+FRM4                              00000004
+FRM5                              00000005
+FRM6                              00000006
+FRM7                              00000007
+FRM8                              00000000
+FRM9                              00000001
+FSEN                              00000002
+FSR0                              00000000
+FSR0H                             00000FEA
+FSR0L                             00000FE9
+FSR1                              00000001
+FSR1H                             00000FE2
+FSR1L                             00000FE1
+FSR2                              00000002
+FSR2H                             00000FDA
+FSR2L                             00000FD9
+GCEN                              00000007
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 17
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+GIE                               00000007
+GIEH                              00000007
+GIEL                              00000006
+GIE_GIEH                          00000007
+GO                                00000001
+GO_DONE                           00000001
+GO_NOT_DONE                       00000001
+HLVDCON                           00000FD2
+HLVDEN                            00000004
+HLVDIE                            00000002
+HLVDIF                            00000002
+HLVDIN                            00000005
+HLVDIP                            00000002
+HLVDL0                            00000000
+HLVDL1                            00000001
+HLVDL2                            00000002
+HLVDL3                            00000003
+I2C_DAT                           00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+IDLEIE                            00000004
+IDLEIF                            00000004
+IDLEN                             00000007
+INDF0                             00000FEF
+INDF1                             00000FE7
+INDF2                             00000FDF
+INT0                              00000000
+INT0E                             00000004
+INT0F                             00000001
+INT0IE                            00000004
+INT0IF                            00000001
+INT1                              00000001
+INT1E                             00000003
+INT1F                             00000000
+INT1IE                            00000003
+INT1IF                            00000000
+INT1IP                            00000006
+INT1P                             00000006
+INT2                              00000002
+INT2E                             00000004
+INT2F                             00000001
+INT2IE                            00000004
+INT2IF                            00000001
+INT2IP                            00000007
+INT2P                             00000007
+INTCON                            00000FF2
+INTCON2                           00000FF1
+INTCON3                           00000FF0
+INTEDG0                           00000006
+INTEDG1                           00000005
+INTEDG2                           00000004
+INTSRC                            00000007
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 18
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+IOFS                              00000002
+IPEN                              00000007
+IPR1                              00000F9F
+IPR2                              00000FA2
+IRCF0                             00000004
+IRCF1                             00000005
+IRCF2                             00000006
+IRVST                             00000005
+IVRST                             00000005
+LATA                              00000F89
+LATA0                             00000000
+LATA1                             00000001
+LATA2                             00000002
+LATA3                             00000003
+LATA4                             00000004
+LATA5                             00000005
+LATA6                             00000006
+LATB                              00000F8A
+LATB0                             00000000
+LATB1                             00000001
+LATB2                             00000002
+LATB3                             00000003
+LATB4                             00000004
+LATB5                             00000005
+LATB6                             00000006
+LATB7                             00000007
+LATC                              00000F8B
+LATC0                             00000000
+LATC1                             00000001
+LATC2                             00000002
+LATC6                             00000006
+LATC7                             00000007
+LATD                              00000F8C
+LATD0                             00000000
+LATD1                             00000001
+LATD2                             00000002
+LATD3                             00000003
+LATD4                             00000004
+LATD5                             00000005
+LATD6                             00000006
+LATD7                             00000007
+LATE                              00000F8D
+LATE0                             00000000
+LATE1                             00000001
+LATE2                             00000002
+LVDCON                            00000FD2
+LVDEN                             00000004
+LVDIE                             00000002
+LVDIF                             00000002
+LVDIN                             00000005
+LVDIP                             00000002
+LVDL0                             00000000
+LVDL1                             00000001
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+LVDL2                             00000002
+LVDL3                             00000003
+LVV0                              00000000
+LVV1                              00000001
+LVV2                              00000002
+LVV3                              00000003
+N                                 00000004
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BOR                           00000000
+NOT_DONE                          00000001
+NOT_IPEN                          00000007
+NOT_PD                            00000002
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RI                            00000004
+NOT_T1SYNC                        00000002
+NOT_T3SYNC                        00000002
+NOT_TO                            00000003
+NOT_W                             00000002
+NOT_WRITE                         00000002
+OERR                              00000001
+OESPP                             00000002
+OSC2                              00000006
+OSCCON                            00000FD3
+OSCFIE                            00000007
+OSCFIF                            00000007
+OSCFIP                            00000007
+OSCTUNE                           00000F9B
+OSTS                              00000003
+OV                                00000003
+P                                 00000004
+P1A                               00000002
+P1M0                              00000006
+P1M1                              00000007
+PC                                00000FF9
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCFG3                             00000003
+PCL                               00000FF9
+PCLATH                            00000FFA
+PCLATU                            00000FFB
+PD                                00000002
+PDC0                              00000000
+PDC1                              00000001
+PDC2                              00000002
+PDC3                              00000003
+PDC4                              00000004
+PDC5                              00000005
+PDC6                              00000006
+PEIE                              00000006
+PEIE_GIEL                         00000006
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 20
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PEN                               00000002
+PGC                               00000006
+PGD                               00000007
+PGM                               00000005
+PIDEE                             00000000
+PIDEF                             00000000
+PIE1                              00000F9D
+PIE2                              00000FA0
+PIR1                              00000F9E
+PIR2                              00000FA1
+PKTDIS                            00000004
+PLUSW0                            00000FEB
+PLUSW1                            00000FE3
+PLUSW2                            00000FDB
+POR                               00000001
+PORTA                             00000F80
+PORTB                             00000F81
+PORTC                             00000F82
+PORTD                             00000F83
+PORTE                             00000F84
+POSTDEC0                          00000FED
+POSTDEC1                          00000FE5
+POSTDEC2                          00000FDD
+POSTINC0                          00000FEE
+POSTINC1                          00000FE6
+POSTINC2                          00000FDE
+PPB0                              00000000
+PPB1                              00000001
+PPBI                              00000001
+PPBRST                            00000006
+PR2                               00000FCB
+PREGUNTAS                         00000170
+PREINC0                           00000FEC
+PREINC1                           00000FE4
+PREINC2                           00000FDC
+PRE_00                            00000170
+PRE_01                            00000178
+PRE_02                            00000180
+PRE_03                            00000188
+PRE_10                            00000190
+PRE_11                            00000198
+PRE_12                            000001A0
+PRE_13                            000001A8
+PRE_20                            000001B0
+PRE_21                            000001B8
+PRE_22                            000001C0
+PRE_23                            000001C8
+PRE_30                            000001D0
+PRE_31                            000001D8
+PRE_32                            000001E0
+PRE_33                            000001E8
+PRE_40                            000001F0
+PRE_41                            000001F8
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 21
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PRE_42                            00000200
+PRE_43                            00000208
+PRE_50                            00000210
+PRE_51                            00000218
+PRE_52                            00000220
+PRE_53                            00000228
+PRE_60                            00000230
+PRE_61                            00000238
+PRE_62                            00000240
+PRE_63                            00000248
+PRE_70                            00000250
+PRE_71                            00000258
+PRE_72                            00000260
+PRE_73                            00000268
+PRE_80                            00000270
+PRE_81                            00000278
+PRE_82                            00000280
+PRE_83                            00000288
+PRE_90                            00000290
+PRE_91                            00000298
+PRE_92                            000002A0
+PRE_93                            000002A8
+PRE_A0                            000002B0
+PRE_A1                            000002B8
+PRE_A2                            000002C0
+PRE_A3                            000002C8
+PRE_B0                            000002D0
+PRE_B1                            000002D8
+PRE_B2                            000002E0
+PRE_B3                            000002E8
+PRE_C0                            000002F0
+PRE_C1                            000002F8
+PRE_C2                            00000300
+PRE_C3                            00000308
+PRE_D0                            00000310
+PRE_D1                            00000318
+PRE_D2                            00000320
+PRE_D3                            00000328
+PRE_E0                            00000330
+PRE_E1                            00000338
+PRE_E2                            00000340
+PRE_E3                            00000348
+PRE_F0                            00000350
+PRE_F1                            00000358
+PRE_F2                            00000360
+PRE_F3                            00000368
+PROD                              00000FF3
+PRODH                             00000FF4
+PRODL                             00000FF3
+PRSEN                             00000007
+PSA                               00000003
+PSSAC0                            00000002
+PSSAC1                            00000003
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 22
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PSSBD0                            00000000
+PSSBD1                            00000001
+R                                 00000002
+RA0                               00000000
+RA1                               00000001
+RA2                               00000002
+RA3                               00000003
+RA4                               00000004
+RA5                               00000005
+RA6                               00000006
+RB0                               00000000
+RB1                               00000001
+RB2                               00000002
+RB3                               00000003
+RB4                               00000004
+RB5                               00000005
+RB6                               00000006
+RB7                               00000007
+RBIE                              00000003
+RBIF                              00000000
+RBIP                              00000000
+RBPU                              00000007
+RC0                               00000000
+RC1                               00000001
+RC2                               00000002
+RC4                               00000004
+RC5                               00000005
+RC6                               00000006
+RC7                               00000007
+RCEN                              00000003
+RCIDL                             00000006
+RCIE                              00000005
+RCIF                              00000005
+RCIP                              00000005
+RCMT                              00000006
+RCON                              00000FD0
+RCREG                             00000FAE
+RCSTA                             00000FAB
+RD                                00000000
+RD0                               00000000
+RD1                               00000001
+RD16                              00000007
+RD2                               00000002
+RD3                               00000003
+RD4                               00000004
+RD5                               00000005
+RD6                               00000006
+RD7                               00000007
+RDPU                              00000007
+RDSPP                             00000007
+RE0                               00000000
+RE1                               00000001
+RE2                               00000002
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 23
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+RE3                               00000003
+READ_WRITE                        00000002
+RESUME                            00000002
+RET_1M                            00000374
+RET_1S                            00000370
+RI                                00000004
+RSEN                              00000001
+RX                                00000007
+RX9                               00000006
+RX9D                              00000000
+RXDTP                             00000005
+R_NOT_W                           00000002
+R_W                               00000002
+S                                 00000003
+SBOREN                            00000006
+SCKP                              00000004
+SCS0                              00000000
+SCS1                              00000001
+SE0                               00000005
+SEN                               00000000
+SENDB                             00000003
+SMP                               00000007
+SOFIE                             00000006
+SOFIF                             00000006
+SPBRG                             00000FAF
+SPBRGH                            00000FB0
+SPEN                              00000007
+SPP0                              00000000
+SPP1                              00000001
+SPP2                              00000002
+SPP3                              00000003
+SPP4                              00000004
+SPP5                              00000005
+SPP6                              00000006
+SPP7                              00000007
+SPPBUSY                           00000004
+SPPCFG                            00000F63
+SPPCON                            00000F65
+SPPDATA                           00000F62
+SPPEN                             00000000
+SPPEPS                            00000F64
+SPPIE                             00000007
+SPPIF                             00000007
+SPPIP                             00000007
+SPPOWN                            00000001
+SREN                              00000005
+SSPADD                            00000FC8
+SSPBUF                            00000FC9
+SSPCON1                           00000FC6
+SSPCON2                           00000FC5
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 24
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SSPIP                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000FC7
+STALLIE                           00000005
+STALLIF                           00000005
+STATUS                            00000FD8
+STKFUL                            00000007
+STKOVF                            00000007
+STKPTR                            00000FFC
+STKPTR0                           00000000
+STKPTR1                           00000001
+STKPTR2                           00000002
+STKPTR3                           00000003
+STKPTR4                           00000004
+STKUNF                            00000006
+SUSPND                            00000001
+SWDTE                             00000000
+SWDTEN                            00000000
+SYNC                              00000004
+T08BIT                            00000006
+T0CKI                             00000004
+T0CON                             00000FD5
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0IP                              00000002
+T0PS0                             00000000
+T0PS1                             00000001
+T0PS2                             00000002
+T0SE                              00000004
+T13CKI                            00000000
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000FCD
+T1OSCEN                           00000003
+T1OSI                             00000001
+T1OSO                             00000000
+T1RUN                             00000006
+T1SYNC                            00000002
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000FCA
+T2OUTPS0                          00000003
+T2OUTPS1                          00000004
+T2OUTPS2                          00000005
+T2OUTPS3                          00000006
+T3CCP1                            00000003
+T3CCP2                            00000006
+T3CKPS0                           00000004
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 25
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+T3CKPS1                           00000005
+T3CON                             00000FB1
+T3NSYNC                           00000002
+T3SYNC                            00000002
+TABLAT                            00000FF5
+TBLPTR                            00000FF6
+TBLPTRH                           00000FF7
+TBLPTRL                           00000FF6
+TBLPTRU                           00000FF8
+TMR0                              00000FD6
+TMR0H                             00000FD7
+TMR0IE                            00000005
+TMR0IF                            00000002
+TMR0IP                            00000002
+TMR0L                             00000FD6
+TMR0ON                            00000007
+TMR1                              00000FCE
+TMR1CS                            00000001
+TMR1H                             00000FCF
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1IP                            00000000
+TMR1L                             00000FCE
+TMR1ON                            00000000
+TMR2                              00000FCC
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2IP                            00000001
+TMR2ON                            00000002
+TMR3                              00000FB2
+TMR3CS                            00000001
+TMR3H                             00000FB3
+TMR3IE                            00000001
+TMR3IF                            00000001
+TMR3IP                            00000001
+TMR3L                             00000FB2
+TMR3ON                            00000000
+TO                                00000003
+TOS                               00000FFD
+TOSH                              00000FFE
+TOSL                              00000FFD
+TOSU                              00000FFF
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000F92
+TRISA0                            00000000
+TRISA1                            00000001
+TRISA2                            00000002
+TRISA3                            00000003
+TRISA4                            00000004
+TRISA5                            00000005
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 26
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TRISA6                            00000006
+TRISB                             00000F93
+TRISB0                            00000000
+TRISB1                            00000001
+TRISB2                            00000002
+TRISB3                            00000003
+TRISB4                            00000004
+TRISB5                            00000005
+TRISB6                            00000006
+TRISB7                            00000007
+TRISC                             00000F94
+TRISC0                            00000000
+TRISC1                            00000001
+TRISC2                            00000002
+TRISC6                            00000006
+TRISC7                            00000007
+TRISD                             00000F95
+TRISD0                            00000000
+TRISD1                            00000001
+TRISD2                            00000002
+TRISD3                            00000003
+TRISD4                            00000004
+TRISD5                            00000005
+TRISD6                            00000006
+TRISD7                            00000007
+TRISE                             00000F96
+TRISE0                            00000000
+TRISE1                            00000001
+TRISE2                            00000002
+TRMT                              00000001
+TRNIE                             00000003
+TRNIF                             00000003
+TUN0                              00000000
+TUN1                              00000001
+TUN2                              00000002
+TUN3                              00000003
+TUN4                              00000004
+TX                                00000006
+TX9                               00000006
+TX9D                              00000000
+TXCKP                             00000004
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXIP                              00000004
+TXREG                             00000FAD
+TXSTA                             00000FAC
+UA                                00000001
+UADDR                             00000F6E
+UCFG                              00000F6F
+UCON                              00000F6D
+UEIE                              00000F6B
+UEIR                              00000F6A
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 27
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+UEP0                              00000F70
+UEP1                              00000F71
+UEP10                             00000F7A
+UEP11                             00000F7B
+UEP12                             00000F7C
+UEP13                             00000F7D
+UEP14                             00000F7E
+UEP15                             00000F7F
+UEP2                              00000F72
+UEP3                              00000F73
+UEP4                              00000F74
+UEP5                              00000F75
+UEP6                              00000F76
+UEP7                              00000F77
+UEP8                              00000F78
+UEP9                              00000F79
+UERRIE                            00000001
+UERRIF                            00000001
+UFRM                              00000F66
+UFRMH                             00000F67
+UFRML                             00000F66
+UIE                               00000F69
+UIR                               00000F68
+UOEMON                            00000006
+UPUEN                             00000004
+URSTIE                            00000000
+URSTIF                            00000000
+USBEN                             00000003
+USBIE                             00000005
+USBIF                             00000005
+USBIP                             00000005
+USTAT                             00000F6C
+UTEYE                             00000007
+UTRDIS                            00000003
+VCFG0                             00000004
+VCFG1                             00000005
+VDIRMAG                           00000007
+VREFM                             00000002
+VREFP                             00000003
+W                                 00000000
+WCOL                              00000007
+WDTCON                            00000FD1
+WR                                00000001
+WREG                              00000FE8
+WREN                              00000002
+WRERR                             00000003
+WRSPP                             00000006
+WS0                               00000000
+WS1                               00000001
+WS2                               00000002
+WS3                               00000003
+WUE                               00000001
+Z                                 00000002
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 28
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_BORV_0_2L                        000000E7
+_BORV_1_2L                        000000EF
+_BORV_2_2L                        000000F7
+_BORV_3_2L                        000000FF
+_BOR_OFF_2L                       000000F9
+_BOR_ON_2L                        000000FF
+_BOR_ON_ACTIVE_2L                 000000FD
+_BOR_SOFT_2L                      000000FB
+_CCP2MX_OFF_3H                    000000FE
+_CCP2MX_ON_3H                     000000FF
+_CONFIG1H                         00300001
+_CONFIG1L                         00300000
+_CONFIG2H                         00300003
+_CONFIG2L                         00300002
+_CONFIG3H                         00300005
+_CONFIG4L                         00300006
+_CONFIG5H                         00300009
+_CONFIG5L                         00300008
+_CONFIG6H                         0030000B
+_CONFIG6L                         0030000A
+_CONFIG7H                         0030000D
+_CONFIG7L                         0030000C
+_CP0_OFF_5L                       000000FF
+_CP0_ON_5L                        000000FE
+_CP1_OFF_5L                       000000FF
+_CP1_ON_5L                        000000FD
+_CP2_OFF_5L                       000000FF
+_CP2_ON_5L                        000000FB
+_CP3_OFF_5L                       000000FF
+_CP3_ON_5L                        000000F7
+_CPB_OFF_5H                       000000FF
+_CPB_ON_5H                        000000BF
+_CPD_OFF_5H                       000000FF
+_CPD_ON_5H                        0000007F
+_CPUDIV_OSC1_PLL2_1L              000000E7
+_CPUDIV_OSC2_PLL3_1L              000000EF
+_CPUDIV_OSC3_PLL4_1L              000000F7
+_CPUDIV_OSC4_PLL6_1L              000000FF
+_DEBUG_OFF_4L                     000000FF
+_DEBUG_ON_4L                      0000007F
+_DEVID1                           003FFFFE
+_DEVID2                           003FFFFF
+_EBTR0_OFF_7L                     000000FF
+_EBTR0_ON_7L                      000000FE
+_EBTR1_OFF_7L                     000000FF
+_EBTR1_ON_7L                      000000FD
+_EBTR2_OFF_7L                     000000FF
+_EBTR2_ON_7L                      000000FB
+_EBTR3_OFF_7L                     000000FF
+_EBTR3_ON_7L                      000000F7
+_EBTRB_OFF_7H                     000000FF
+_EBTRB_ON_7H                      000000BF
+_FCMEN_OFF_1H                     000000BF
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 29
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_FCMEN_ON_1H                      000000FF
+_FOSC_ECIO_EC_1H                  000000F4
+_FOSC_ECPLLIO_EC_1H               000000F6
+_FOSC_ECPLL_EC_1H                 000000F7
+_FOSC_EC_EC_1H                    000000F5
+_FOSC_HSPLL_HS_1H                 000000FE
+_FOSC_HS_1H                       000000FC
+_FOSC_INTOSCIO_EC_1H              000000F8
+_FOSC_INTOSC_EC_1H                000000F9
+_FOSC_INTOSC_HS_1H                000000FB
+_FOSC_INTOSC_XT_1H                000000FA
+_FOSC_XTPLL_XT_1H                 000000F2
+_FOSC_XT_XT_1H                    000000F0
+_ICPRT_OFF_4L                     000000DF
+_ICPRT_ON_4L                      000000FF
+_IDLOC0                           00200000
+_IDLOC1                           00200001
+_IDLOC2                           00200002
+_IDLOC3                           00200003
+_IDLOC4                           00200004
+_IDLOC5                           00200005
+_IDLOC6                           00200006
+_IDLOC7                           00200007
+_IESO_OFF_1H                      0000007F
+_IESO_ON_1H                       000000FF
+_LPT1OSC_OFF_3H                   000000FB
+_LPT1OSC_ON_3H                    000000FF
+_LVP_OFF_4L                       000000FB
+_LVP_ON_4L                        000000FF
+_MCLRE_OFF_3H                     0000007F
+_MCLRE_ON_3H                      000000FF
+_PBADEN_OFF_3H                    000000FD
+_PBADEN_ON_3H                     000000FF
+_PLLDIV_10_1L                     000000FE
+_PLLDIV_12_1L                     000000FF
+_PLLDIV_1_1L                      000000F8
+_PLLDIV_2_1L                      000000F9
+_PLLDIV_3_1L                      000000FA
+_PLLDIV_4_1L                      000000FB
+_PLLDIV_5_1L                      000000FC
+_PLLDIV_6_1L                      000000FD
+_PWRT_OFF_2L                      000000FF
+_PWRT_ON_2L                       000000FE
+_STVREN_OFF_4L                    000000FE
+_STVREN_ON_4L                     000000FF
+_USBDIV_1_1L                      000000DF
+_USBDIV_2_1L                      000000FF
+_VREGEN_OFF_2L                    000000DF
+_VREGEN_ON_2L                     000000FF
+_WDTPS_1024_2H                    000000F5
+_WDTPS_128_2H                     000000EF
+_WDTPS_16384_2H                   000000FD
+_WDTPS_16_2H                      000000E9
+MPASM 5.87                            E2.ASM   5-14-2024  17:01:44         PAGE 30
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_WDTPS_1_2H                       000000E1
+_WDTPS_2048_2H                    000000F7
+_WDTPS_256_2H                     000000F1
+_WDTPS_2_2H                       000000E3
+_WDTPS_32768_2H                   000000FF
+_WDTPS_32_2H                      000000EB
+_WDTPS_4096_2H                    000000F9
+_WDTPS_4_2H                       000000E5
+_WDTPS_512_2H                     000000F3
+_WDTPS_64_2H                      000000ED
+_WDTPS_8192_2H                    000000FB
+_WDTPS_8_2H                       000000E7
+_WDT_OFF_2H                       000000FE
+_WDT_ON_2H                        000000FF
+_WRT0_OFF_6L                      000000FF
+_WRT0_ON_6L                       000000FE
+_WRT1_OFF_6L                      000000FF
+_WRT1_ON_6L                       000000FD
+_WRT2_OFF_6L                      000000FF
+_WRT2_ON_6L                       000000FB
+_WRT3_OFF_6L                      000000FF
+_WRT3_ON_6L                       000000F7
+_WRTB_OFF_6H                      000000FF
+_WRTB_ON_6H                       000000BF
+_WRTC_OFF_6H                      000000FF
+_WRTC_ON_6H                       000000DF
+_WRTD_OFF_6H                      000000FF
+_WRTD_ON_6H                       0000007F
+_XINST_OFF_4L                     000000BF
+_XINST_ON_4L                      000000FF
+__18F4550                         00000001
+
+Errors   :     0
+Warnings :     2 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+
